@@ -1,0 +1,15 @@
+[
+    {
+        "Username": "democsr",
+        "Password": "crmsfa",
+        "companyName":"TCS",
+        "firstName": "Harini",
+        "lastName":"Aravind",
+        "dataSourceId":"Direct Mail",
+        "marketingCampaignId":"DEMO_MKTG_CAMP",
+        "industryEnumId":"7",
+        "currencyUomId":"INR - Indian Rupee",
+        "generalCountryGeoId":"India",
+        "generalStateProvinceGeoId":"TAMILNADU"
+    }
+]

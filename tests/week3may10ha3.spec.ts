@@ -1,0 +1,25 @@
+import {test,expect} from "@playwright/test" 
+test (`locator`, async ({ page }) => {
+    await page.goto("https://leafground.com/checkbox.xhtml")
+    await page.locator('(//span[@class="ui-chkbox-icon ui-icon ui-icon-blank ui-c"]/parent::div)[1]').click()
+     await page.locator('(//div[@class="ui-chkbox-box ui-widget ui-corner-all ui-state-default"])[1]').click()
+     let expectedMsg=await page.locator('//span[@class="ui-growl-title"]').innerText()
+    expect(expectedMsg).toBe("Checked")
+     await page.locator('(//span[@class="ui-chkbox-icon ui-icon ui-icon-blank ui-c"]/parent::div)[3]').click()
+
+     //await page.locator('//span[@class="ui-growl-title"]').click()
+    await page.waitForTimeout(10000)
+   //await page.locator('(//div[@class="ui-chkbox-box ui-widget ui-corner-all ui-state-default"]/span)[8]').click()  (not able to locate tri state)
+   //await page.locator('//span[@class="ui-chkbox-icon ui-c"]').click()
+  // let expectedMsg1=await page.locator('//span[text()="State has been changed."]').innerText()
+//expect(expectedMsg1).toBe("State has been changed.")
+ await page.locator('//div[@class="ui-toggleswitch-slider"]').click()
+ let toggleMsg=await page.locator("//span[@class='ui-growl-title']").innerText()
+ expect(toggleMsg).toBe("Checked")
+ const textbox=await page.locator('(//input[@aria-label="Disabled"]/ancestor::div)[9]').isDisabled()
+ await page.locator('//ul[@data-label="Cities"]').click()
+ await page.locator('(//span[@class="ui-chkbox-icon ui-icon ui-icon-blank"]/parent::div)[2]').click()
+ await page.locator('(//span[@class="ui-chkbox-icon ui-icon ui-icon-blank"]/parent::div)[3]').click()
+ await page.close()
+
+    })
